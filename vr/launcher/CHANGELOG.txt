@@ -1,0 +1,7 @@
+v1.0.0
+Alpha v1.0.0: LongshotVR, HookshotVR on Longshot v3.2.0
+A 3D title screen at your last save, and a new VR HUD
+True shielding, the Mirror Shield and the Megaton Hammer
+Trade items, boots, masks and the Lens from the wheels
+Grip Hold or Press, reticle options, Longshot settings in VR
+Copies your HookshotVR saves and settings, when you say so

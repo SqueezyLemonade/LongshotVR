@@ -1,0 +1,66 @@
+#version 450
+// (OoT VR, the 3D title: vr/title3d/title_panel.inc title_to_window) the PC window at the 3D title: the left eye's picture, as the
+// headset shows it (the game's 3D without its 2D layer: title_split's eyes' copy), cropped to the window's shape, and the
+// title's panel in it where it stands in the room, seen from that eye, cut out as in the headset.
+//
+// Each pixel's ray leaves the eye along its tangents (the window's: win_tan.xy at its edges); the picture's texel is where that
+// tangent falls in the picture's own (ax.w, ay.w, a symmetric projection). Where the ray crosses the panel's plane inside the
+// panel, the panel's texel over it: premultiplied, its colour as the headset's quad reads it (linear), encoded for display here.
+// Out: display-encoded bytes (the eyes' copy holds the picture's bytes as they are), copied as bytes into an sRGB image and
+// blitted to the window.
+// Compile: glslangValidator -V --target-env vulkan1.2 --vn VR_TITLE_WINDOW_COMP_SPV -o vr_title_window_comp_spv.h vr_title_window.comp
+layout(local_size_x = 8, local_size_y = 8, local_size_z = 1) in;
+
+layout(binding = 0, rgba8) uniform writeonly image2D win;
+layout(binding = 1) uniform sampler2D eye;     // the left eye's picture, display-encoded bytes
+layout(binding = 2) uniform sampler2D panel;   // the panel's picture, premultiplied, linear
+
+layout(push_constant) uniform Push {
+    vec4 eye_pos;   // xyz: the eye in the room (the headset's local space); w: the panel 0 none, 1 cut out, 2 opaque
+    vec4 ax;        // xyz: the eye's x axis; w: the picture's tangent at its left and right edges
+    vec4 ay;        // xyz: the eye's y axis; w: the picture's tangent at its top and bottom edges
+    vec4 az;        // xyz: the eye's z axis (back); w: the pointer's dot on the panel, u (0..1; below 0: none)
+    vec4 p_pos;     // xyz: the panel's middle; w: its half width (m)
+    vec4 p_right;   // xyz: the panel's x axis; w: its half height (m)
+    vec4 p_up;      // xyz: the panel's y axis; w: the dot's v (0..1, down)
+    vec4 win_tan;   // xy: the window's tangents at its edges; zw: the part of win written (pixels)
+} pc;
+
+vec3 encode(vec3 c) {
+    c = clamp(c, 0.0, 1.0);
+    return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(vec3(0.0031308), c));
+}
+
+void main() {
+    const ivec2 at = ivec2(gl_GlobalInvocationID.xy);
+    const ivec2 size = ivec2(pc.win_tan.zw);
+    if (at.x >= size.x || at.y >= size.y) return;
+    vec2 n = (vec2(at) + 0.5) / vec2(size) * 2.0 - 1.0;
+    n.y = -n.y;
+    const vec2 t = n * pc.win_tan.xy;
+    vec3 c = texture(eye, vec2(0.5 + 0.5 * t.x / pc.ax.w, 0.5 - 0.5 * t.y / pc.ay.w)).rgb;
+    if (pc.eye_pos.w > 0.5) {
+        const vec3 d = pc.ax.xyz * t.x + pc.ay.xyz * t.y - pc.az.xyz;
+        const vec3 nrm = cross(pc.p_right.xyz, pc.p_up.xyz);
+        const float dn = dot(d, nrm);
+        if (abs(dn) > 1e-6) {
+            const float s = dot(pc.p_pos.xyz - pc.eye_pos.xyz, nrm) / dn;
+            if (s > 0.0) {
+                const vec3 x = pc.eye_pos.xyz + d * s - pc.p_pos.xyz;
+                const vec2 q = vec2(dot(x, pc.p_right.xyz) / pc.p_pos.w, dot(x, pc.p_up.xyz) / pc.p_right.w);
+                if (abs(q.x) <= 1.0 && abs(q.y) <= 1.0) {
+                    const vec2 uv = vec2(0.5 + 0.5 * q.x, 0.5 - 0.5 * q.y);
+                    vec4 p = texture(panel, uv);
+                    const float a = pc.eye_pos.w > 1.5 ? 1.0 : p.a;
+                    const vec3 lin = pc.eye_pos.w > 1.5 ? p.rgb : (a > 1e-4 ? p.rgb / a : vec3(0.0));
+                    c = encode(lin) * a + c * (1.0 - a);
+                    if (pc.az.w >= 0.0) {   // (the pointer's dot: the VR menu's copper, a disc a hundredth of the panel's height across)
+                        const vec2 dd = (uv - vec2(pc.az.w, pc.p_up.w)) * vec2(pc.p_pos.w / pc.p_right.w, 1.0);
+                        if (length(dd) < 0.008) c = vec3(0.95, 0.74, 0.55);
+                    }
+                }
+            }
+        }
+    }
+    imageStore(win, at, vec4(c, 1.0));
+}
