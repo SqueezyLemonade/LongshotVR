@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 500 500">
+ <defs>
+  <linearGradient id="bronze" x1="0" y1="1" x2=".5" y2="0">
+   <stop stop-color="#c49459" stop-opacity=".05"/>
+   <stop offset=".4" stop-color="#e1a565" stop-opacity=".68"/>
+   <stop offset=".83" stop-color="#ffe2a1" stop-opacity=".88"/>
+   <stop offset="1" stop-color="#c99452" stop-opacity=".18"/>
+  </linearGradient>
+  <g id="sprig">
+   <path fill="url(#bronze)" d="M151 464C52 422 -4 309 19 199C32 137 70 82 126 49C69 85 34 140 21 200C-1 309 53 420 151 464Z"/>
+   <g fill="#e8b074" opacity=".72">
+    <path d="M45 132Q44 116 54 105Q55 119 45 132M48 127Q61 112 71 112Q65 122 48 127"/>
+    <path d="M65 102Q65 89 77 76Q77 89 65 102M72 94Q82 82 99 82Q87 90 72 94"/>
+    <path d="M98 69Q107 53 130 46Q117 62 98 69"/>
+   </g>
+   <circle cx="146" cy="39" r="2.2" fill="#f7d399"/>
+   <circle cx="164" cy="31" r="1.2" fill="#f7d399"/>
+  </g>
+ </defs>
+ <use xlink:href="#sprig"/>
+ <use xlink:href="#sprig" transform="rotate(180 250 250)"/>
+</svg>

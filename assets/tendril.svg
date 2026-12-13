@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 80 360">
+ <defs><g id="ivy">
+  <path fill="#30472a" d="M0 0 Q-5 12 -2 24L5 19Q16 27 22 38L22 17 32 14Q17 -2 0 0"/>
+  <path fill="none" stroke="#77854a" stroke-width="1" d="M0 0Q16 12 19 27"/>
+ </g></defs>
+ <path fill="none" stroke="#263a1f" stroke-width="3" d="M35 0C65 65 9 112 37 173S13 285 45 347"/>
+ <use xlink:href="#ivy" transform="translate(36 93) rotate(-16)"/>
+ <use xlink:href="#ivy" transform="translate(34 108) scale(-.95 .95)"/>
+ <use xlink:href="#ivy" transform="translate(30 138) rotate(-24)"/>
+ <use xlink:href="#ivy" transform="translate(39 178) scale(-1 1) rotate(-16)"/>
+ <use xlink:href="#ivy" transform="translate(45 200) scale(.82)"/>
+ <use xlink:href="#ivy" transform="translate(44 235) scale(-.7 .7)"/>
+ <use xlink:href="#ivy" transform="translate(34 278) scale(.61)"/>
+ <use xlink:href="#ivy" transform="translate(34 296) scale(-.52 .52)"/>
+ <use xlink:href="#ivy" transform="translate(43 341) scale(.45)"/>
+</svg>

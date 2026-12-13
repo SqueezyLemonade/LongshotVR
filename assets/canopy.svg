@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 570 360">
+ <defs>
+  <path id="leaf" d="M0 0Q8 -29 57 -19Q32 7 0 0Z"/>
+  <g id="spray">
+   <path d="M0 0Q65 -42 164 -15Q95 -39 0 6Z"/>
+   <use xlink:href="#leaf" transform="translate(18 -8) rotate(-74) scale(1.4)"/>
+   <use xlink:href="#leaf" transform="translate(26 -11) rotate(101) scale(1.5)"/>
+   <use xlink:href="#leaf" transform="translate(49 -18) rotate(-42) scale(1.4)"/>
+   <use xlink:href="#leaf" transform="translate(58 -19) rotate(84) scale(1.2)"/>
+   <use xlink:href="#leaf" transform="translate(84 -23) rotate(-31) scale(1.1)"/>
+   <use xlink:href="#leaf" transform="translate(93 -22) rotate(66) scale(1.15)"/>
+   <use xlink:href="#leaf" transform="translate(116 -21) rotate(-17)"/>
+   <use xlink:href="#leaf" transform="translate(129 -20) rotate(58) scale(.88)"/>
+   <use xlink:href="#leaf" transform="translate(150 -17) rotate(26) scale(.88)"/>
+  </g>
+ </defs>
+ <g fill="#304628">
+  <use xlink:href="#spray" transform="translate(79 12) rotate(42) scale(1.4)"/>
+  <use xlink:href="#spray" transform="translate(241 8) rotate(21) scale(1.5)"/>
+  <use xlink:href="#spray" transform="translate(10 184) rotate(47)"/>
+ </g>
+ <g fill="#182c19">
+  <use xlink:href="#spray" transform="translate(274 6) rotate(12) scale(1.2)"/>
+  <use xlink:href="#spray" transform="translate(144 9) rotate(38) scale(1.2)"/>
+  <use xlink:href="#spray" transform="translate(6 95) rotate(68) scale(1.3)"/>
+ </g>
+ <g fill="#08150d">
+  <path d="M0 302Q6 108 197 70L414 0H0Z"/>
+  <use xlink:href="#spray" transform="translate(7 130) rotate(31)"/>
+  <use xlink:href="#spray" transform="translate(124 7) rotate(36) scale(1.3)"/>
+  <use xlink:href="#spray" transform="translate(264 3) rotate(8)"/>
+ </g>
+</svg>

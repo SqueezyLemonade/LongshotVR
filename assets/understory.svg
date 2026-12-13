@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 650 180">
+ <defs>
+  <g id="fern" fill="currentColor">
+   <path d="M0 0Q-1 -85 57 -139Q4 -83 5 0M5 -26Q-26 -35 -31 -74Q-1 -58 5 -26M7 -41Q31 -73 64 -64Q45 -38 7 -41M10 -58Q-12 -81 -8 -108Q15 -85 10 -58M17 -75Q49 -102 73 -91Q50 -71 17 -75M23 -88Q9 -109 22 -135Q32 -117 23 -88M33 -106Q60 -125 78 -112Q60 -101 33 -106M43 -122Q47 -151 81 -161Q67 -132 43 -122"/>
+  </g>
+ </defs>
+ <g color="#1f3622">
+  <use xlink:href="#fern" transform="translate(8 178) rotate(23)"/>
+  <use xlink:href="#fern" transform="translate(133 180) scale(-.87 .87)"/>
+  <use xlink:href="#fern" transform="translate(170 181) rotate(31) scale(.64)"/>
+  <use xlink:href="#fern" transform="translate(315 182) rotate(-12) scale(.45)"/>
+  <use xlink:href="#fern" transform="translate(393 182) rotate(33) scale(.35)"/>
+ </g>
+ <g color="#07110b">
+  <path fill="currentColor" d="M0 61Q89 160 191 138T329 163Q493 155 610 180H0Z"/>
+  <use xlink:href="#fern" transform="translate(66 180) rotate(-31)"/>
+  <use xlink:href="#fern" transform="translate(75 180) rotate(40) scale(.82)"/>
+  <use xlink:href="#fern" transform="translate(250 180) scale(-.6 .6)"/>
+ </g>
+</svg>

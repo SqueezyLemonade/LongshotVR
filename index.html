@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LongshotVR · Ocarina of Time in VR</title>
+<meta name="description" content="Play Ocarina of Time in VR on Windows or Linux. Review system requirements and download Longshot.">
+<link rel="icon" href="assets/emblem.webp">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<header>
+<a class="brand" href="#top"><img src="assets/mark.webp" alt="LongshotVR"></a>
+<nav aria-label="Main"><a href="#top">Home</a><a href="roadmap.html">Roadmap</a><a href="integration.html">Integration</a><a href="timeline.html">Dev log</a></nav>
+<a class="source" href="#download">Download Longshot</a>
+</header>
+<main>
+<section class="hero">
+<div class="forest" aria-hidden="true">
+  <div class="sunbeams"></div>
+  <div class="vines"><i></i><i></i></div>
+  <div class="canopy"></div>
+  <div class="fireflies"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+<div class="seal"><div class="sprigs" aria-hidden="true"></div><img src="assets/emblem.webp" alt="Copper LongshotVR emblem">
+<canvas hidden tabindex="0" aria-label="Rotate the copper emblem by dragging or using the arrow keys. Press Home to reset."></canvas>
+</div>
+<div class="intro">
+<div class="label">PCVR &nbsp; / &nbsp; Windows &amp; Linux</div>
+<h1>Step into <em>Hyrule.</em></h1>
+<p>Play <i>Ocarina of Time</i> in virtual reality on PC. Choose between third person, mixed reality, or first person with fully reworked item interactions and motion controls.</p>
+</div>
+<a class="scroll-cue" href="#views" aria-label="Scroll to First Person">
+  <svg width="24" height="16" viewBox="0 0 24 16" aria-hidden="true">
+    <path d="M1 3 12 13 23 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</a>
+</section>
+<section id="views" aria-label="Play modes">
+<div class="slides">
+<article>
+  <div class="preview">
+    <svg aria-hidden="true" viewBox="0 0 48 48"><path d="M3 24Q24 1 45 24Q24 47 3 24Z"/><circle cx="24" cy="24" r="8"/><circle cx="24" cy="24" r="3" fill="currentColor"/></svg>
+    Gameplay preview coming soon
+  </div>
+  <div class="caption"><h2>First Person</h2>
+  <p>Your headset controls the camera. Use motion controllers to aim the bow, position the shield and handle items.</p></div>
+</article>
+<article>
+  <div class="preview">
+    <svg aria-hidden="true" viewBox="0 0 48 48"><path d="M4 16V7h10m20 0h10v9M4 32v9h10m20 0h10v-9M12 37a12 12 0 0 1 24 0"/><circle cx="24" cy="17" r="6"/></svg>
+    Gameplay preview coming soon
+  </div>
+  <div class="caption"><h2>Third Person</h2>
+  <p>Play with the game’s original camera in your headset. This mode also supports a gamepad.</p></div>
+</article>
+<article>
+  <div class="preview">
+    <svg aria-hidden="true" viewBox="0 0 48 48"><path d="M4 40V8h40v32ZM4 8l8 7h24l8-7M4 40l8-7h24l8 7M12 15v18m24-18v18M12 30l9-10 7 8 4-4 4 5"/></svg>
+    Gameplay preview coming soon
+  </div>
+  <div class="caption"><h2>Mixed Reality <sup>Beta</sup></h2>
+  <p>Play in third person through a virtual window in your room. Select <b>Window</b> in the launcher.</p></div>
+</article>
+</div>
+</section>
+<section id="download">
+<div class="label">Windows &nbsp; / &nbsp; Linux</div>
+<h2>Download Longshot</h2>
+<p>This download is for the standard Longshot launcher. VR support is still being integrated into Longshot.</p>
+<div class="actions">
+<a class="button" href="https://longshot.magicbean.dev/install/">Download Longshot</a>
+</div>
+</section>
+<section id="setup" class="split">
+<div><h2>VR setup</h2><p>These steps apply to the VR build of Longshot. You’ll need a PCVR headset, an OpenXR runtime and a PC running 64-bit Windows 10 or 11, or Linux.</p><p>The VR build requires an AVX2 processor, 16 GB of RAM and a GPU that supports Vulkan 1.3 and mesh shaders. Allow about 60 GB of free space for the build.</p></div>
+<ol>
+<li>Open the LongshotVR launcher. On Linux, install the OpenXR loader first.</li>
+<li>Under <b>Game file</b>, select <b>Choose</b>, locate your game file and click <b>Build</b>. Allow 30 minutes to two hours for the first build.</li>
+<li>Start your OpenXR runtime, such as SteamVR or WiVRn, and connect your headset.</li>
+<li>Choose a view under <b>Settings</b> → <b>View</b>. Select <b>LongshotVR</b> and click <b>Play</b>.</li>
+</ol>
+</section>
+<section id="faq" class="split">
+<div><h2>FAQ</h2><a class="guide" href="https://longshot.magicbean.dev/">Visit Longshot ↗</a></div>
+<div>
+<details><summary>Can I use a Quest without a PC?</summary><p>No. The game runs on your PC. Connect your headset through Quest Link or another compatible OpenXR runtime.</p></details>
+<details><summary>How do I open the VR menu?</summary><p>Hold <b>Menu</b> on the left controller or <b>Y</b> for half a second. On Valve Index, hold the left <b>B</b> button. You can also press <b>F2</b> on your keyboard.</p></details>
+<details><summary>How do I switch back to my monitor?</summary><p>In the LongshotVR launcher, select <b>Longshot</b> and click <b>Play</b>. You can continue from your VR save.</p></details>
+</div>
+</section>
+</main>
+<footer>
+<a class="brand" href="#top"><img src="assets/mark.webp" alt="LongshotVR"></a>
+<p class="disclaimer">LongshotVR is an independent, non-commercial fan project. Neither <a href="https://longshot.magicbean.dev/install/">Longshot</a> nor LongshotVR includes game files, and both require a legally obtained copy of the game. Neither is affiliated with, endorsed by, or sponsored by Nintendo. All trademarks and copyrighted materials belong to their respective owners.</p>
+<a href="#top">Back to top ↑</a>
+</footer>
+<script src="showcase.js"></script>
+<script src="emblem.js"></script>
+</body>
+</html>
